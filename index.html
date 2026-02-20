@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NO LANGUAGE BARRIER</title>
+  </head>
+  <body class="bg-gray-900 text-white">
+    <div id="root"></div>
+    <div id="static-warning" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#111;color:#fff;padding:24px;text-align:center;">
+      <div>
+        <div style="font-size:20px;font-weight:600;margin-bottom:8px;">This app must run via the Vite dev server</div>
+        <div>Do not open index.html directly. Run the dev servers, then open http://localhost:5173.</div>
+        <pre style="text-align:left;margin-top:12px;white-space:pre-wrap;background:#222;padding:12px;border-radius:8px;">
+cd server && npm install && npm run dev
+cd ../web && npm install && npm run dev
+        </pre>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var isFile = location.protocol === 'file:';
+        if (isFile) {
+          var el = document.getElementById('static-warning');
+          if (el) el.style.display = 'flex';
+        }
+      })();
+    </script>
+    <script>
+      (function () {
+        if (location.protocol !== 'file:') return;
+        var root = document.getElementById('root');
+        function addStyle(css) {
+          var s = document.createElement('style');
+          s.textContent = css;
+          document.head.appendChild(s);
+        }
+        function load(src) {
+          return new Promise(function (resolve, reject) {
+            var s = document.createElement('script');
+            s.src = src;
+            s.onload = resolve;
+            s.onerror = reject;
+            document.head.appendChild(s);
+          });
+        }
+        addStyle('body{font-family:Inter,system-ui,Arial;background:#111;color:#fff} .card{max-width:680px;margin:10vh auto;background:#1f2937;padding:24px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.4)} .title{font-size:22px;font-weight:700;margin-bottom:8px} .subtitle{opacity:.8;margin-bottom:16px} .row{display:flex;gap:8px;flex-wrap:wrap} .btn{padding:8px 12px;background:#2563eb;border:none;border-radius:8px;color:#fff;cursor:not-allowed} .btn-green{background:#16a34a} .input{padding:8px 12px;border-radius:8px;border:1px solid #374151;background:#111;color:#fff;flex:1;min-width:180px} .badge{display:inline-block;margin-top:12px;font-size:12px;opacity:.75}');
+        Promise.resolve()
+          .then(function(){ return load('https://unpkg.com/react@18/umd/react.development.js'); })
+          .then(function(){ return load('https://unpkg.com/react-dom@18/umd/react-dom.development.js'); })
+          .then(function(){
+            var e = React.createElement;
+            function Home() {
+              var _useState = React.useState(''), joinId = _useState[0], setJoinId = _useState[1];
+              return e('div', { className: 'card' },
+                e('div', { className: 'title' }, 'NO LANGUAGE BARRIER'),
+                e('div', { className: 'subtitle' }, 'Static preview. To use the app, run the dev servers as shown below.'),
+                e('div', { className: 'row' },
+                  e('button', { className: 'btn', disabled: true }, 'Create Meeting'),
+                  e('input', {
+                    className: 'input',
+                    placeholder: 'Enter meeting ID',
+                    value: joinId,
+                    onChange: function (ev) { setJoinId(ev.target.value); }
+                  }),
+                  e('button', { className: 'btn btn-green', disabled: true }, 'Join')
+                ),
+                e('pre', { className: 'badge' }, 'cd server && npm install && npm run dev\ncd ../web && npm install && npm run dev\nOpen http://localhost:5173')
+              );
+            }
+            ReactDOM.createRoot(root).render(e(Home));
+            var warn = document.getElementById('static-warning'); if (warn) warn.style.display = 'none';
+          })
+          .catch(function(){});
+      })();
+    </script>
+    <script type="module" src="/src/main.jsx"></script>
+    <noscript>
+      <div style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#111;color:#fff;padding:24px;text-align:center;">
+        JavaScript is disabled. Enable it and run the Vite dev server to view this app.
+      </div>
+    </noscript>
+  </body>
+  </html>
