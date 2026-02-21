@@ -26,42 +26,6 @@ no language barrirer/
 ├─ server/           # Express API, WS, integrations
 └─ web/              # React + Vite client
 ```
-
-## Setup
-1) Install dependencies
-```
-cd "server" && npm install
-cd "../web" && npm install
-```
-
-2) Configure environment variables
-- Copy `server/.env.example` to `server/.env` and fill in values
-- Copy `web/.env.example` to `web/.env` and adjust the API base URL if needed
-
-3) Run in development
-```
-# Terminal 1
-cd server
-npm run dev
-
-# Terminal 2
-cd web
-npm run dev
-```
-
-Open the printed local URL for the web app. Create a meeting or join one by ID.
-
-## Build for production
-```
-cd server
-npm run build
-
-cd ../web
-npm run build
-```
-
-Serve the built web app behind a reverse proxy and run the server process with a process manager (PM2, systemd).
-
 ## Notes
 - The server handles:
   - LiveKit access token minting for a room
@@ -75,7 +39,7 @@ Serve the built web app behind a reverse proxy and run the server process with a
   - Displays translated subtitles and lets users pick target language
  
     ## Project Demo
-   -home page
+   - home page
    <img width="1870" height="923" alt="image" src="https://github.com/user-attachments/assets/c77fd013-0e7e-44c0-9ebe-94ff669486f2" />
    - meeting page
   <img width="1855" height="940" alt="image" src="https://github.com/user-attachments/assets/125cf040-e8c6-4bc3-9f87-7e9ea4ba705d" />
@@ -87,6 +51,7 @@ Serve the built web app behind a reverse proxy and run the server process with a
   
 ## project demo vedio 
 https://youtu.be/y_AwOweV78w?si=vSo_h0mXPwOWJTF_
+
 
 
 
