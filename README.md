@@ -73,4 +73,23 @@ Serve the built web app behind a reverse proxy and run the server process with a
   - Joins the LiveKit room for video/audio
   - Streams mic audio to the server’s WS for live subtitles
   - Displays translated subtitles and lets users pick target language
+ 
+    ## Project Demo
+   -home page
+   <img width="1870" height="923" alt="image" src="https://github.com/user-attachments/assets/c77fd013-0e7e-44c0-9ebe-94ff669486f2" />
+   - meeting page
+  <img width="1855" height="940" alt="image" src="https://github.com/user-attachments/assets/125cf040-e8c6-4bc3-9f87-7e9ea4ba705d" />
+  - showing substitles
+  <img width="1880" height="948" alt="image" src="https://github.com/user-attachments/assets/ba76be65-cfd9-461a-8471-5f26b3c5b15f" />
+ - summary page
+  <img width="1850" height="900" alt="image" src="https://github.com/user-attachments/assets/d30653e9-acae-488c-9099-c43bf771d8c5" />
+  <img width="1892" height="843" alt="image" src="https://github.com/user-attachments/assets/9840610c-f005-46e7-9d0d-e1407286ad2b" />
+  
+## project demo vedio 
+https://youtu.be/y_AwOweV78w?si=vSo_h0mXPwOWJTF_
+
+
+
+
+
 
